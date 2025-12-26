@@ -593,4 +593,5 @@ select:focus,
 input:focus {
     outline: 3px solid rgba(74, 144, 226, 0.3);
     outline-offset: 2px;
+
 }
