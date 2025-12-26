@@ -1,0 +1,596 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ===================================
+   1. GLOBAL & RESET
+=================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e0f7fa, #a0e7e5);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ===================================
+   2. PHONE MOCKUP
+=================================== */
+.phone-mockup {
+    width: 360px;
+    min-height: 640px;
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-radius: 30px;
+    overflow: hidden;
+    margin: 40px 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===================================
+   3. HEADER
+=================================== */
+.header {
+    background: linear-gradient(135deg, #50c9c3, #4a90e2);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.header-title {
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.header-subtitle {
+    font-size: 0.9em;
+    opacity: 0.9;
+    margin-top: 6px;
+}
+
+/* ===================================
+   4. INFO BAR
+=================================== */
+.info-bar {
+    background-color: #e0f7fa;
+    color: #00695c;
+    padding: 12px 15px;
+    font-size: 0.85em;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+/* ===================================
+   5. STEP INDICATOR
+=================================== */
+.steps {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #f4fefe;
+    border-bottom: 1px solid #e0f0f0;
+}
+
+.step {
+    font-size: 0.75em;
+    font-weight: 600;
+    color: #999;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.step.active {
+    color: #4a90e2;
+    font-weight: 700;
+}
+
+.step.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: #4a90e2;
+    border-radius: 3px;
+    animation: stepGlow 1.5s infinite;
+}
+
+@keyframes stepGlow {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* ===================================
+   6. SCREEN GENERAL
+=================================== */
+.screen {
+    padding: 30px 24px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    display: none;
+    flex: 1;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.screen h2 {
+    color: #4a90e2;
+    margin-bottom: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.screen p.description {
+    font-size: 0.95em;
+    color: #666;
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* ===================================
+   7. STAGE 1 – NIAT (INTENT)
+=================================== */
+#screen-intent {
+    justify-content: center;
+    min-height: 420px;
+    gap: 20px;
+}
+
+#screen-intent h2 {
+    font-size: 1.6em;
+    margin-bottom: 8px;
+}
+
+#screen-intent .description {
+    font-size: 0.9em;
+    opacity: 0.85;
+    margin-bottom: 24px;
+}
+
+/* Input Group */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid #e0e0e0;
+    background: #f8fdfc;
+    font-size: 1.05em;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    box-shadow: 0 6px 25px rgba(74,144,226,0.25);
+    border-color: #4a90e2;
+    outline: none;
+}
+
+.input-group label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    padding: 0 6px;
+    color: #999;
+    font-size: 0.9em;
+    pointer-events: none;
+    transition: all 0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 0.75em;
+    color: #4a90e2;
+}
+
+.microcopy {
+    font-size: 0.75em;
+    color: #777;
+    margin-top: 8px;
+}
+
+/* Duration Select */
+.duration-select {
+    margin: 20px 0 30px;
+}
+
+.duration-select label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #4a90e2;
+    font-size: 0.95em;
+}
+
+.duration-select select {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid #e0e0e0;
+    background: #f8fdfc;
+    font-size: 1em;
+    color: #333;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234a90e2' d='M1 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+}
+
+.duration-select select:focus {
+    border-color: #4a90e2;
+    outline: none;
+}
+
+/* ===================================
+   8. STAGE 2 – APP LIST & TOGGLE
+=================================== */
+.app-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.app-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    background: #f8fdfc;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.app-item.blocked {
+    background: #e0f7fa;
+    border-left: 5px solid #4db6ac;
+}
+
+.app-info {
+    display: flex;
+    align-items: center;
+}
+
+.app-info .icon {
+    font-size: 2em;
+    margin-right: 16px;
+}
+
+.app-info .name {
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.app-info .note {
+    font-size: 0.8em;
+    color: #777;
+}
+
+.toggle-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.toggle-switch {
+    width: 52px;
+    height: 28px;
+    background: #ccc;
+    border-radius: 28px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.toggle-switch.on {
+    background: #4db6ac;
+}
+
+.toggle-switch .slider {
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.toggle-switch.on .slider {
+    transform: translateX(24px);
+}
+
+.toggle-label {
+    font-size: 0.75em;
+    color: #666;
+    margin-top: 6px;
+}
+
+/* ===================================
+   9. BUTTONS
+=================================== */
+.btn-start {
+    width: 100%;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+    transition: all 0.2s;
+    animation: pulse-soft 2.5s infinite;
+}
+
+.btn-start:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+@keyframes pulse-soft {
+    0% { box-shadow: 0 0 0 0 rgba(56,239,125,0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(56,239,125,0); }
+    100% { box-shadow: 0 0 0 0 rgba(56,239,125,0); }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+ /* ===================================
+    10. STAGE 3- FOCUS MODE OVERLAY
+ ==================================== */
+ .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #50c9c3, #4a90e2);  /* Diubah jadi mirip header */
+    color: #333;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.focus-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 28px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    animation: focusEnter 0.6s ease;
+    backdrop-filter: blur(12px);
+}
+
+@keyframes focusEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.timer-container {
+    position: relative;
+    margin: 30px auto 20px;
+    width: 200px;
+    height: 200px;
+}
+
+.timer-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(#4db6ac 0%, #e8f5f8 0%);  /* Diubah warna base hijau */
+    animation: pulse-ring 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.1); }
+    100% { filter: brightness(1); }
+}
+
+.timer {
+    font-size: 3.4em;
+    letter-spacing: 1px;
+    animation: breathing-soft 4s ease-in-out infinite;
+}
+
+@keyframes breathing-soft {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.overlay h1 {
+    font-size: 1.8em;
+    margin: 20px 0 10px;
+    color: #4a90e2;
+}
+
+.overlay p {
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 80%;
+}
+
+.focus-status {
+    font-size: 0.85em;
+    color: #4a90e2;
+    font-weight: 600;
+    margin-top: 8px;
+    opacity: 0.85;
+    animation: fadeBlink 3s infinite;
+}
+
+@keyframes fadeBlink {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.focus-target-display {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#blocked-apps-message {
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+.motivation {
+    background: rgba(255,255,255,0.6);
+    padding: 16px 18px;
+    border-radius: 18px;
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin: 18px 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+}
+
+.btn-pause {
+    background: transparent;
+    border: 2px dashed #50c9c3;
+    color: #50c9c3;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+}
+
+.btn-pause:hover {
+    background: #50c9c3;
+    color: white;
+}
+
+.btn-done {
+    width: 100%;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+    transition: all 0.2s;
+}
+
+.btn-done:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.overlay .note {
+    font-size: 0.8em;
+    margin-top: 20px;
+    opacity: 0.8;
+}
+
+.progress-text {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 10px;
+}
+
+
+/* ===================================
+   11. STAGE 4 – COMPLETION
+=================================== */
+#screen-done {
+    text-align: center;
+    animation: fadeUp 0.6s ease;
+    justify-content: center;
+    min-height: 420px;
+}
+
+#screen-done h2 {
+    font-size: 1.8em;
+}
+
+#screen-done .description {
+    margin-bottom: 24px;
+}
+
+#screen-done::before {
+    content: "🎉";
+    font-size: 3em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   12. ACCESSIBILITY & FOCUS
+=================================== */
+button:focus,
+select:focus,
+input:focus {
+    outline: 3px solid rgba(74, 144, 226, 0.3);
+    outline-offset: 2px;
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html><!-- SCREEN SETTINGS -->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemblokir Distraksi - Modern</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<audio id="end-sound">
+    <source src="end-sound.mp3" type="audio/mpeg">
+</audio>
+
+<div class="phone-mockup">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-title">Pemblokir Distraksi</div>
+        <div class="header-subtitle">Kamu yang mengontrol fokusmu</div>
+    </div>
+
+    <!-- STEP INDICATOR -->
+    <div class="steps">
+        <div class="step active" id="step-intent">1. Niat</div>
+        <div class="step" id="step-protect">2. Lindungi</div>
+        <div class="step" id="step-focus">3. Fokus</div>
+        <div class="step" id="step-done">4. Selesai</div>
+    </div>
+
+    <!-- INFO BAR -->
+    <div class="info-bar" id="info-bar">
+        Pilih aplikasi yang ingin dibatasi selama sesi fokus (opsional).
+    </div>
+
+    <!-- SCREEN INTENT -->
+    <div class="screen active screen-intent" id="screen-intent">
+
+        <h2>Tentukan Fokus Utamamu</h2>
+        <p class="description">
+            Tidak harus besar. Satu hal kecil saja sudah cukup untuk hari ini.
+        </p>
+
+        <div class="input-group">
+            <input type="text" id="focus-target" placeholder=" ">
+            <label for="focus-target">Aku ingin fokus pada</label>
+            <div class="microcopy">
+                Contoh: Mengerjakan outline, membaca 10 halaman, revisi desain
+            </div>
+        </div>
+
+        <button class="btn-start" id="next-to-protect">
+            Lanjutkan
+        </button>
+    </div>
+
+    <!-- SCREEN SETTINGS -->
+    <div class="screen" id="screen-settings">
+        <h2>Lindungi Fokusmu</h2>
+
+        <p class="description">
+            Pilih gangguan yang ingin kamu tenangkan sementara,
+            agar fokus utamamu tetap terjaga.
+        </p>
+
+        <div class="duration-select">
+            <label>Pilih Durasi Fokus</label>
+            <select id="duration">
+                <option value="0.5">30 Detik (Testing)</option>
+                <option value="15">15 Menit (Quick)</option>
+                <option value="25" selected>25 Menit (Pomodoro)</option>
+                <option value="40">40 Menit (Deep Focus)</option>
+                <option value="50">50 Menit (Long Session)</option>
+            </select>
+        </div>
+
+        <ul class="app-list">
+            <li class="app-item" data-app="instagram">
+                <div class="app-info">
+                    <span class="icon">📱</span>
+                    <div>
+                        <div class="name">Instagram</div>
+                        <div class="note">Media sosial</div>
+                    </div>
+                </div>
+                <div class="toggle-wrapper">
+                    <button class="toggle-switch" aria-pressed="false">
+                        <div class="slider"></div>
+                    </button>
+                    <div class="toggle-label">Tidak dibatasi</div>
+                </div>                
+            </li>
+
+            <li class="app-item" data-app="tiktok">
+                <div class="app-info">
+                    <span class="icon">💬</span>
+                    <div>
+                        <div class="name">TikTok</div>
+                        <div class="note">Video pendek</div>
+                    </div>
+                </div>
+                <div class="toggle-wrapper">
+                    <button class="toggle-switch" aria-pressed="false">
+                        <div class="slider"></div>
+                    </button>
+                    <div class="toggle-label">Tidak dibatasi</div>
+                </div>                
+            </li>
+
+            <li class="app-item" data-app="youtube">
+                <div class="app-info">
+                    <span class="icon">🎥</span>
+                    <div>
+                        <div class="name">YouTube</div>
+                        <div class="note">Video & hiburan</div>
+                    </div>
+                </div>
+                <div class="toggle-wrapper">
+                    <button class="toggle-switch" aria-pressed="false">
+                        <div class="slider"></div>
+                    </button>
+                    <div class="toggle-label">Tidak dibatasi</div>
+                </div>                
+            </li>
+        </ul>
+
+        <button class="btn-start" id="start-session">
+            Masuk Mode Fokus
+        </button>
+    </div>
+
+    <!-- SCREEN WARNING / FOCUS MODE -->
+    <div class="overlay" id="screen-warning">
+        <div class="focus-card">
+
+            <div class="timer-container">
+                <div class="timer-ring" id="timer-ring"></div>
+                <div class="timer" id="time-remaining">25:00</div>
+            </div>
+    
+            <div class="progress-text">Sisa waktu fokus</div>
+    
+            <h2>Kamu Sedang Fokus</h2>
+    
+            <p class="focus-target-display" id="focus-target-display">—</p>
+    
+            <p id="blocked-apps-message">
+                Aplikasi distraksi sementara dibatasi agar kamu bisa menyelesaikan target.
+            </p>
+    
+            <div class="empty-state" id="empty-state">🎉</div>
+    
+            <div class="motivation">
+                “Fokus adalah kunci. Kamu bisa melakukannya! ✨”
+            </div>
+    
+            <button class="btn-pause" id="pause-session">Pause</button> 
+            <button class="btn-done" id="end-session">Selesai</button>  
+    
+            <div class="note">
+                Akses normal kembali otomatis setelah waktu habis.
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCREEN DONE -->
+    <div class="screen" id="screen-done">
+        <h2>Sesi Fokus Selesai</h2>
+        <p class="description">
+            Kamu sudah meluangkan waktu untuk fokus.
+            Itu sudah cukup hari ini.
+        </p>
+
+        <button class="btn-start" id="restart-session">
+            Mulai Fokus Lagi
+        </button>
+    </div>
+
+</div>
+
+<script>
+    /* =====================================================
+       1. AMBIL SEMUA ELEMEN HTML
+    ===================================================== */
+    
+    // Screens
+    const screenIntent   = document.getElementById('screen-intent');
+    const screenSettings = document.getElementById('screen-settings');
+    const screenDone     = document.getElementById('screen-done');
+    const screenWarning  = document.getElementById('screen-warning');
+    
+    // Steps
+    const stepIntent  = document.getElementById('step-intent');
+    const stepProtect = document.getElementById('step-protect');
+    const stepFocus   = document.getElementById('step-focus');
+    const stepDone    = document.getElementById('step-done');
+    
+    // Input & Display
+    const focusTargetInput   = document.getElementById('focus-target');
+    const focusTargetDisplay = document.getElementById('focus-target-display');
+    const endSound = document.getElementById('end-sound');
+
+    
+    // Buttons
+    const nextToProtectBtn = document.getElementById('next-to-protect');
+    const startBtn   = document.getElementById('start-session');
+    const pauseBtn   = document.getElementById('pause-session');
+    const endBtn     = document.getElementById('end-session');
+    const restartBtn = document.getElementById('restart-session');
+    
+    // Info & Timer
+    const infoBar           = document.getElementById('info-bar');
+    const durationSelect    = document.getElementById('duration');
+    const timeRemaining     = document.getElementById('time-remaining');
+    const timerRing         = document.getElementById('timer-ring');
+    const blockedAppsMessage = document.getElementById('blocked-apps-message');
+    const emptyState        = document.getElementById('empty-state');
+    
+    /* =====================================================
+       2. STATE APLIKASI (KONDISI GLOBAL)
+    ===================================================== */
+    
+    let initialMinutes = 25;
+    let totalSeconds   = initialMinutes * 60;
+    let timerInterval  = null;
+    let isPaused       = false;
+    let blockedApps    = [];
+    
+    /* =====================================================
+       3. FUNGSI DASAR (UTILITY)
+    ===================================================== */
+    
+    function showScreen(activeScreen) {
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        activeScreen.classList.add('active');
+    }
+    
+    function setActiveStep(activeStep) {
+        document.querySelectorAll('.step').forEach(step => {
+            step.classList.remove('active');
+        });
+        activeStep.classList.add('active');
+    }
+    
+    function formatTime(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    }
+    
+    function updateProgress() {
+        const progress =
+            ((initialMinutes * 60 - totalSeconds) / (initialMinutes * 60)) * 100;
+    
+        timerRing.style.background =
+            `conic-gradient(#b8e6e3 ${progress}%, #e8f5f8 ${progress}%)`;
+    }
+    
+    /* =====================================================
+       4. LOGIKA PEMBATASAN APLIKASI
+    ===================================================== */
+    
+    document.querySelectorAll('.app-item').forEach(item => {
+        const toggle = item.querySelector('.toggle-switch');
+        const label  = item.querySelector('.toggle-label');
+        const app    = item.dataset.app;
+    
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('on');
+            item.classList.toggle('blocked');
+    
+            if (toggle.classList.contains('on')) {
+                label.textContent = "Dibatasi";
+                if (!blockedApps.includes(app)) blockedApps.push(app);
+            } else {
+                label.textContent = "Tidak dibatasi";
+                blockedApps = blockedApps.filter(a => a !== app);
+            }
+        });
+    });
+    
+    function getBlockedAppsText() {
+        if (blockedApps.length === 0) {
+            emptyState.style.display = "block";
+            return "Mode fokus aktif tanpa pembatasan aplikasi.";
+        }
+    
+        emptyState.style.display = "none";
+        return `(${blockedApps.length}) ${blockedApps.join(', ')} dibatasi.`;
+    }
+    
+    /* =====================================================
+       5. TIMER & SESI FOKUS
+    ===================================================== */
+    
+    function startTimer() {
+        clearInterval(timerInterval);
+    
+        timerInterval = setInterval(() => {
+            totalSeconds--;
+            timeRemaining.textContent = formatTime(totalSeconds);
+            updateProgress();
+    
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                handleSessionComplete();
+            }
+        }, 1000);
+    }
+
+    function handleSessionComplete() {
+        // Pastikan timer berhenti
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        // Play sound
+        endSound.currentTime = 0;
+        endSound.play();
+
+        // Update UI (fase transisi)
+        infoBar.textContent = "Sesi selesai. Tarik napas sejenak...";
+        infoBar.style.backgroundColor = "#d1e7dd";
+
+        // Delay 7 detik sebelum ke tahap selesai
+        setTimeout(() => {
+            endSession();
+        }, 7000);
+    }
+
+    
+    function endSession() {
+        clearInterval(timerInterval);
+        isPaused = false;
+    
+        screenWarning.classList.remove('show');
+        showScreen(screenDone);
+        setActiveStep(stepDone);
+    
+        infoBar.textContent = "Sesi fokus selesai. Terima kasih.";
+        infoBar.style.backgroundColor = "#d1e7dd";
+    }
+    
+    /* =====================================================
+       6. EVENT LISTENER (ALUR TAHAP)
+    ===================================================== */
+    
+    // Tahap 1 → 2
+    nextToProtectBtn.addEventListener('click', () => {
+        if (!focusTargetInput.value.trim()) {
+            alert("Tentukan fokus terlebih dahulu.");
+            return;
+        }
+    
+        showScreen(screenSettings);
+        setActiveStep(stepProtect);
+    });
+    
+    // Tahap 2 → 3
+    startBtn.addEventListener('click', () => {
+        initialMinutes = parseFloat(durationSelect.value);
+        totalSeconds   = initialMinutes * 60;
+    
+        focusTargetDisplay.textContent = focusTargetInput.value;
+        timeRemaining.textContent      = formatTime(totalSeconds);
+        blockedAppsMessage.textContent = getBlockedAppsText();
+    
+        screenWarning.classList.add('show');
+        setActiveStep(stepFocus);
+    
+        infoBar.textContent =
+            `Sesi fokus ${initialMinutes} menit sedang berlangsung.`;
+    
+        startTimer();
+    });
+    
+    // Pause / Resume
+    pauseBtn.addEventListener('click', () => {
+        if (!isPaused) {
+            clearInterval(timerInterval);
+            pauseBtn.textContent = "Lanjutkan";
+            isPaused = true;
+        } else {
+            startTimer();
+            pauseBtn.textContent = "Pause";
+            isPaused = false;
+        }
+    });
+    
+    // End Manual
+    endBtn.addEventListener('click', endSession);
+    
+    // Restart
+    restartBtn.addEventListener('click', () => {
+        focusTargetInput.value = '';
+        blockedApps = [];
+    
+        document.querySelectorAll('.toggle-switch').forEach(t => {
+            t.classList.remove('on');
+            t.style.pointerEvents = "auto";
+            t.style.opacity = "1";
+        });
+    
+        document.querySelectorAll('.toggle-label').forEach(l => {
+            l.textContent = "Tidak dibatasi";
+        });
+    
+        showScreen(screenIntent);
+        setActiveStep(stepIntent);
+    
+        infoBar.textContent = "Tentukan satu fokus kecil untuk hari ini.";
+    });
+    </script>
+    
+
+</body>
+</html>
